@@ -151,6 +151,15 @@ content:
     - name: client
       label: Client
       type: string
+    - name: note_de
+      label: Ligne de contexte sous le titre (allemand, optionnel)
+      type: string
+    - name: note_fr
+      label: Ligne de contexte sous le titre (français, optionnel)
+      type: string
+    - name: note_en
+      label: Ligne de contexte sous le titre (anglais, optionnel)
+      type: string
     - name: summary_de
       label: Résumé affiché (allemand, optionnel)
       type: string

@@ -499,6 +499,7 @@ function pressCard(a, lang, c, isClient) {
         <span class="press-media">${esc(a.media)}</span>
         ${isClient && filled(a.client) ? `<span class="press-client">${esc(a.client)}</span>` : ""}
         <span class="press-title"${tLang !== c.html_lang ? ` lang="${esc(tLang)}"` : ""}>${esc(title).replace(/(imp)-(ress)/gi, "$1&#8209;$2")}</span>
+        ${filled(a[`note_${lang}`]) ? `<span class="press-note-line">${esc(a[`note_${lang}`]).replace(/(imp)-(ress)/gi, "$1&#8209;$2")}</span>` : ""}
         <span class="press-arrow" aria-hidden="true">&#8599;</span><span class="sr-only"> (${esc(c.press.new_tab)})</span>
       </a>`;
 }

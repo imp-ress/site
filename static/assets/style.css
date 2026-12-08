@@ -186,3 +186,5 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .press-card.wide .press-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:var(--navy);padding-right:24px}
 .press-card.wide .press-arrow{top:26px;right:34px}
 @media (max-width:600px){.press-card.wide{padding:24px}}
+.press-note-line{font-size:.82rem;line-height:1.5;color:var(--muted);margin-top:2px}
+.press-card.featured .press-note-line{color:var(--gold-soft)}
