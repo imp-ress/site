@@ -182,3 +182,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 @media (max-width:600px){.press-grid{grid-template-columns:1fr}.press-card.featured{padding:28px 24px}.press-card.featured .press-media{font-size:1.7rem}}
 @media (prefers-reduced-motion:reduce){.press-card:hover{transform:none}}
 .press-card.featured .press-client{color:var(--gold-soft);font-size:.9rem}
+.press-card.wide{grid-column:1/-1;padding:28px 36px 30px}
+.press-card.wide .press-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:var(--navy);padding-right:24px}
+.press-card.wide .press-arrow{top:26px;right:34px}
+@media (max-width:600px){.press-card.wide{padding:24px}}

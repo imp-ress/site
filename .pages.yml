@@ -151,6 +151,30 @@ content:
     - name: client
       label: Client
       type: string
+    - name: summary_de
+      label: Résumé affiché (allemand, optionnel)
+      type: string
+      description: Remplace le titre sur la vignette, ex. « Article paru après la conférence de presse… ».
+    - name: date_label_de
+      label: Période si pas de date exacte (allemand, optionnel)
+      type: string
+      description: 'Ex. « Hiver 2026 ». Utilisé seulement si la date est vide.'
+    - name: summary_fr
+      label: Résumé affiché (français, optionnel)
+      type: string
+      description: Remplace le titre sur la vignette, ex. « Article paru après la conférence de presse… ».
+    - name: date_label_fr
+      label: Période si pas de date exacte (français, optionnel)
+      type: string
+      description: 'Ex. « Hiver 2026 ». Utilisé seulement si la date est vide.'
+    - name: summary_en
+      label: Résumé affiché (anglais, optionnel)
+      type: string
+      description: Remplace le titre sur la vignette, ex. « Article paru après la conférence de presse… ».
+    - name: date_label_en
+      label: Période si pas de date exacte (anglais, optionnel)
+      type: string
+      description: 'Ex. « Hiver 2026 ». Utilisé seulement si la date est vide.'
     - name: media
       label: Média
       type: string

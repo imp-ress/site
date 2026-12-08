@@ -488,11 +488,13 @@ const fmtDate = (d, lang) => {
 function pressCard(a, lang, c, isClient) {
   const en = lang !== "de" && filled(a.url_en); // FR et EN : version anglaise si elle existe
   const url = en ? a.url_en : a.url;
-  const title = en && filled(a.title_en) ? a.title_en : a.title;
-  const tLang = en ? "en" : a.title_lang || "de";
+  // summary_<lang> (optionnel) remplace le titre affiché, ex. « Article paru après la conférence de presse… »
+  const summary = a[`summary_${lang}`];
+  const title = filled(summary) ? summary : en && filled(a.title_en) ? a.title_en : a.title;
+  const tLang = filled(summary) ? c.html_lang : en ? "en" : a.title_lang || "de";
   const kind = (c.press.kinds && c.press.kinds[a.kind]) || "";
-  const meta = [kind, fmtDate(a.date, lang)].filter(filled).join(" · ");
-  return `      <a class="press-card${a.featured ? " featured" : ""}" href="${esc(url)}" target="_blank" rel="noopener">
+  const meta = [kind, fmtDate(a.date, lang) || a[`date_label_${lang}`] || ""].filter(filled).join(" · ");
+  return `      <a class="press-card${a.featured ? " featured" : isClient ? " wide" : ""}" href="${esc(url)}" target="_blank" rel="noopener">
         ${meta ? `<span class="press-meta">${esc(meta)}</span>` : ""}
         <span class="press-media">${esc(a.media)}</span>
         ${isClient && filled(a.client) ? `<span class="press-client">${esc(a.client)}</span>` : ""}
