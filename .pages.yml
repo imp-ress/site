@@ -90,6 +90,11 @@ content:
   format: json
   description: Uniquement des informations publiques (média, titre, date, lien). Ne jamais copier ici le tableau interne des retombées.
   fields:
+  - name: client_order
+    label: Ordre des clients dans « Medienecho »
+    type: string
+    list: true
+    description: Écrire le nom du client exactement comme dans les articles. Le premier de la liste apparaît en haut.
   - name: about
     label: Articles sur imp-ress / Ilona Perrot
     type: object

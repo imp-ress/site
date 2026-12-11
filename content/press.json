@@ -1,4 +1,8 @@
 {
+  "client_order": [
+    "Air Corsica",
+    "Expo 2027 Belgrad"
+  ],
   "about": [
     {
       "media": "eingecheckt",
@@ -109,7 +113,6 @@
       "title": "Expo 2027 in Belgrad bringt erstmals seit Jahren Direktverbindung",
       "title_lang": "de",
       "url": "https://kurier.at/leben/reise/expo-2027-belgrad-serbien-weltausstellung-oebb-bahn-direktverbindung-wien/403200415",
-      "featured": true,
       "note_de": "Bericht nach der Pressekonferenz vom 22. Oktober 2026 in Wien – mit Unterstützung von imp-ress.",
       "note_fr": "Article paru après la conférence de presse du 22 octobre 2026 à Vienne, organisée avec le soutien d'imp-ress.",
       "note_en": "Published after the press conference in Vienna on 22 October 2026, held with the support of imp-ress."

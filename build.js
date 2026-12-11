@@ -537,7 +537,12 @@ ${items.map((a) => pressCard(a, lang, c, isClient)).join("\n")}
       map[k].push(a);
     }
     const newest = (k) => map[k].map((a) => String(a.date || "")).sort().pop() || "";
-    return order.sort((x, y) => newest(y).localeCompare(newest(x))).map((k) => ({ client: k, items: map[k] }));
+    // Ordre fixé dans press.json (client_order) ; sinon le client avec l'article le plus récent d'abord.
+    const fixed = list(readJSON("press").client_order);
+    const rank = (k) => (fixed.includes(k) ? fixed.indexOf(k) : fixed.length);
+    return order
+      .sort((x, y) => rank(x) - rank(y) || newest(y).localeCompare(newest(x)))
+      .map((k) => ({ client: k, items: map[k] }));
   };
   const group = (id, heading, items, isClient) => `    <div class="press-group" id="${id}">
       <h2>${esc(heading)}</h2>
