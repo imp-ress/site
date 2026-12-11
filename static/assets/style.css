@@ -190,3 +190,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .press-card.featured .press-note-line{color:var(--gold-soft)}
 .press-client-group{margin-bottom:34px}
 .press-client-heading{font-family:Jost,sans-serif;font-weight:500;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text);margin:0 0 14px}
+.press-card.release{grid-column:1/-1;background:transparent;border:1px solid var(--gold);padding:20px 36px 22px}
+.press-card.release .press-media{font-size:1.15rem}
+.press-card.release .press-arrow{top:20px;right:34px}
+@media (max-width:600px){.press-card.release{padding:20px 24px}}
+.phone-btn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.phone-btn:hover{color:var(--gold)}

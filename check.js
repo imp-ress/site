@@ -1,5 +1,7 @@
 // Contrôle de cohérence FR / DE / EN — à lancer après chaque modification :  node check.js
 const fs = require("fs"), path = require("path");
+// Le portable n'est jamais en clair : on vérifie le bouton « afficher le numéro » (valeur inversée en base64).
+const phoneOk = (h, ph) => !ph || (!h.includes(ph.replace(/[^+\d]/g, "").slice(3)) && h.includes(`data-p="${Buffer.from([...ph].reverse().join("")).toString("base64")}"`));
 const ROOT = __dirname, DIST = path.join(ROOT, "dist"), LANGS = ["fr", "de", "en"];
 const errors = [];
 const err = (m) => errors.push(m);
@@ -51,7 +53,7 @@ for (const [k, h] of Object.entries(pages)) {
 // 2b) page presse : uniquement des liens https, aucun fichier interne publié
 for (const l of LANGS) {
   const h = pages[`${l}/${c[l].press.slug}`] || "";
-  for (const m of h.matchAll(/<a class="press-card[^"]*" href="([^"]+)"/g)) if (!/^https:\/\//.test(m[1].replace(/&amp;/g, "&"))) err(`${l}/${c[l].press.slug} : lien non https ${m[1]}`);
+  for (const m of h.matchAll(/<a class="press-card[^"]*" href="([^"]+)"/g)) if (!/^https:\/\//.test(m[1].replace(/&amp;/g, "&")) && !(/\.pdf$/.test(m[1]) && fs.existsSync(path.join(DIST, l, c[l].press.slug, m[1])))) err(`${l}/${c[l].press.slug} : lien non https ${m[1]}`);
 }
 {
   const walkAll = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walkAll(path.join(d, e.name)) : [e.name]);
@@ -60,17 +62,19 @@ for (const l of LANGS) {
 // 3) données légales identiques et présentes dans chaque langue
 for (const l of LANGS) {
   const h = pages[`${l}/${c[l].legal_slug}`] || "";
-  for (const v of [s.company_name, s.owner_name, s.street, s.postal_code, s.email, s.phone, s.uid, s.fn_number, s.fn_court, s.authority])
+  if (!phoneOk(h, s.phone)) err(`${l}/${c[l].legal_slug} : numéro de téléphone en clair ou bouton absent`);
+  for (const v of [s.company_name, s.owner_name, s.street, s.postal_code, s.email, s.uid, s.fn_number, s.fn_court, s.authority])
     if (v && !text(h).replace(/\s+/g, " ").includes(String(v))) err(`${l}/${c[l].legal_slug} : « ${v} » absent`);
 }
 // 4) page d'accueil : contact, citation, FAQ en lien, pas d'adresse postale
 for (const l of LANGS) {
   const h = pages[`${l}/`] || "";
-  for (const v of [s.email, s.phone, s.linkedin]) if (v && !h.includes(v)) err(`${l}/ : « ${v} » absent`);
+  if (!phoneOk(h, s.phone)) err(`${l}/ : numéro de téléphone en clair ou bouton absent`);
+  for (const v of [s.email, s.linkedin]) if (v && !h.includes(v)) err(`${l}/ : « ${v} » absent`);
   const contact = (h.match(/<section class="contact"[\s\S]*?<\/section>/) || [""])[0];
   if (text(contact).includes(s.street) || (s.phone && text(contact).includes(s.phone))) err(`${l}/ : adresse ou téléphone dans la section Contact`);
   const foot = (h.match(/<footer[\s\S]*?<\/footer>/) || [""])[0];
-  if (!text(foot).includes(s.street) || (s.phone && !text(foot).includes(s.phone))) err(`${l}/ : adresse ou téléphone absent du pied de page`);
+  if (!text(foot).includes(s.street) || (s.phone && !foot.includes("phone-reveal"))) err(`${l}/ : adresse ou téléphone absent du pied de page`);
   if (!h.includes('href="faq/"')) err(`${l}/ : lien FAQ manquant`);
   if (!h.includes(`href="${c[l].press.slug}/"`)) err(`${l}/ : lien vers la page presse manquant`);
   if (!/Jobst/.test(h)) err(`${l}/ : crédit photo manquant`);

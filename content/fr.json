@@ -231,6 +231,8 @@
       "portrait": "Portrait",
       "article": "Article"
     },
-    "intro_with_clients": "Retombées presse pour nos clients, ainsi qu'articles et interviews consacrés à imp-ress."
+    "intro_with_clients": "Retombées presse pour nos clients, ainsi qu'articles et interviews consacrés à imp-ress.",
+    "release_label": "Communiqué de presse",
+    "release_in_german": "en allemand"
   }
 }

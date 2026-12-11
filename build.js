@@ -471,9 +471,9 @@ const readPress = () => {
   const f = path.join(ROOT, "content", "press.json");
   if (!fs.existsSync(f)) return { about: [], clients: [] };
   const p = readJSON("press");
-  const ok = (a) => filled(a.media) && filled(a.title) && /^https:\/\//.test(a.url || "");
+  const ok = (a) => (filled(a.media) || a.kind === "release") && filled(a.title) && (/^https:\/\//.test(a.url || "") || /^\/presse\/[\w.-]+\.pdf$/.test(a.url || ""));
   const sort = (arr) =>
-    list(arr).filter(ok).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(b.date || "").localeCompare(String(a.date || "")));
+    list(arr).filter(ok).sort((a, b) => (b.kind === "release" ? 1 : 0) - (a.kind === "release" ? 1 : 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(b.date || "").localeCompare(String(a.date || "")));
   return { about: sort(p.about), clients: sort(p.clients) };
 };
 
@@ -486,6 +486,15 @@ const fmtDate = (d, lang) => {
 };
 
 function pressCard(a, lang, c, isClient) {
+  if (a.kind === "release") {
+    const meta = ["PDF", fmtDate(a.date, lang), lang !== "de" && (a.title_lang || "de") === "de" ? c.press.release_in_german : ""].filter(filled).join(" · ");
+    return `      <a class="press-card release" href="../..${esc(a.url)}" target="_blank" rel="noopener" type="application/pdf">
+        <span class="press-meta">${esc(meta)}</span>
+        <span class="press-media">${esc(c.press.release_label)}</span>
+        <span class="press-title"${(a.title_lang || "de") !== c.html_lang ? ` lang="${esc(a.title_lang || "de")}"` : ""}>${esc(a.title).replace(/(imp)-(ress)/gi, "$1&#8209;$2")}</span>
+        <span class="press-arrow" aria-hidden="true">&#8595;</span><span class="sr-only"> (PDF, ${esc(c.press.new_tab)})</span>
+      </a>`;
+  }
   const en = lang !== "de" && filled(a.url_en); // FR et EN : version anglaise si elle existe
   const url = en ? a.url_en : a.url;
   // summary_<lang> (optionnel) remplace le titre affiché, ex. « Article paru après la conférence de presse… »
@@ -708,7 +717,7 @@ ${svcIntro}
 ${svc}
 
 ## In the press
-${readPress().about.map((a) => `- ${a.media}${filled(a.date) ? ` (${a.date})` : ""}: "${a.url_en ? a.title_en : a.title}" ${a.url_en || a.url}`).join("\n")}
+${readPress().about.filter((a) => a.kind !== "release").map((a) => `- ${a.media}${filled(a.date) ? ` (${a.date})` : ""}: "${a.url_en ? a.title_en : a.title}" ${a.url_en || a.url}`).join("\n")}
 - Overview page: ${site}/en/${en.press.slug}/
 
 ## Frequently asked questions
@@ -716,7 +725,7 @@ ${faq}
 ${quotes ? `\n## What clients and partners say\n${quotes}\n` : ""}
 ## Contact
 - Email: ${s.email}
-${filled(s.phone) ? `- Phone: ${s.phone}\n` : ""}${filled(s.linkedin) ? `- LinkedIn: ${s.linkedin}\n` : ""}- Address: ${s.street}, ${s.postal_code} Vienna, Austria
+${filled(s.linkedin) ? `- LinkedIn: ${s.linkedin}\n` : ""}- Address: ${s.street}, ${s.postal_code} Vienna, Austria
 `;
 }
 
@@ -849,7 +858,31 @@ ${purls}
 }
 
 // ---------- finitions communes à toutes les pages (icônes, partage, accessibilité) ----------
+// Numéro de portable protégé contre les robots : jamais en clair dans le HTML ni dans les données
+// structurées ; un bouton l'affiche pour les visiteurs humains (le numéro est stocké inversé en base64).
+const PHONE_BTN = { fr: "Afficher le numéro", de: "Telefonnummer anzeigen", en: "Show phone number" };
+const PHONE_REF = { fr: "(numéro sur www.imp-ress.com)", de: "(Nummer auf www.imp-ress.com)", en: "(number on www.imp-ress.com)" };
+function protectPhone(html, s, lang) {
+  if (!filled(s.phone)) return html;
+  const raw = String(s.phone);
+  const digits = raw.replace(/[^+\d]/g, "");
+  const enc = Buffer.from([...raw].reverse().join(""), "utf-8").toString("base64");
+  const widget = `<span class="phone-reveal" data-p="${enc}"><button type="button" class="phone-btn">${esc(PHONE_BTN[lang] || PHONE_BTN.de)}</button></span>`;
+  const reNum = new RegExp(raw.split(" ").map((x) => x.replace(/[+]/g, "\\+")).join("(?:\\s|&nbsp;)"), "g");
+  // données structurées : retirer le téléphone
+  html = html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, body, z) =>
+    a + body.replace(/\s*"telephone":\s*"[^"]*",?/g, "").replace(reNum, PHONE_REF[lang] || PHONE_REF.de) + z);
+  html = html.replace(new RegExp(`<a href="tel:${digits.replace("+", "\\+")}">[\\s\\S]*?</a>`, "g"), widget);
+  if (!reNum.test(html)) return html.includes("phone-reveal") ? addPhoneScript(html) : html;
+  return addPhoneScript(html.replace(reNum, widget));
+}
+function addPhoneScript(html) {
+  const js = `document.querySelectorAll(".phone-reveal").forEach(function(w){w.querySelector("button").addEventListener("click",function(){var n=decodeURIComponent(escape(atob(w.dataset.p))).split("").reverse().join("");var a=document.createElement("a");a.href="tel:"+n.replace(/[^+0-9]/g,"");a.textContent=n;w.replaceWith(a);});});`;
+  return html.replace("</body>", `<script>${js}</script>\n</body>`);
+}
+
 function polish(html, s, lang) {
+  html = protectPhone(html, s, lang);
   const site = s.site_url.replace(/\/+$/, "");
   const m = html.match(/href="((?:\.\.\/)*)assets\/style\.css(?:\?[^"]*)?"/);
   const prefix = m ? m[1] : "";
@@ -966,7 +999,7 @@ for (const lang of LANGS) {
 
 fs.writeFileSync(path.join(DIST, "index.html"), buildRoot(settings));
 fs.writeFileSync(path.join(DIST, "sitemap.xml"), buildSitemap(settings));
-fs.writeFileSync(path.join(DIST, "llms.txt"), buildLlms(settings));
+fs.writeFileSync(path.join(DIST, "llms.txt"), filled(settings.phone) ? buildLlms(settings).split(settings.phone).join(PHONE_REF.en) : buildLlms(settings));
 const siteUrl = settings.site_url.replace(/\/+$/, "");
 const aiBots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"];
 fs.writeFileSync(
