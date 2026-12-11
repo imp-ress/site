@@ -128,6 +128,51 @@
       "note_de": "Bericht nach der Pressekonferenz vom 22. Oktober 2026 in Wien – mit Unterstützung von imp-ress.",
       "note_fr": "Article paru après la conférence de presse du 22 octobre 2026 à Vienne, organisée avec le soutien d'imp-ress.",
       "note_en": "Published after the press conference in Vienna on 22 October 2026, held with the support of imp-ress."
+    },
+    {
+      "client": "Air Corsica",
+      "media": "TIP",
+      "kind": "news",
+      "date": "2026-12-10",
+      "title": "Air Corsica fliegt ab Mai 2027 von Wien und München nach Korsika",
+      "title_lang": "de",
+      "url": "https://www.tip-online.at/news/61288/air-corsica-fliegt-ab-mai-2027-von-wien-und-muenchen-nach-korsika/"
+    },
+    {
+      "client": "Air Corsica",
+      "media": "fvw",
+      "kind": "news",
+      "date": "2026-12-10",
+      "title": "Nonstop-Flüge: Air Corsica startet früher ab München und Wien",
+      "title_lang": "de",
+      "url": "https://www.fvw.de/touristik/verkehr/nonstop-fluege-air-corsica-startet-frueher-ab-wien-und-muenchen-266748"
+    },
+    {
+      "client": "Air Corsica",
+      "media": "airliners.de",
+      "kind": "news",
+      "date": "2026-12-10",
+      "title": "Air Corsica fliegt bereits ab Anfang Mai 2027 nach Wien und München",
+      "title_lang": "de",
+      "url": "https://www.airliners.de/air-corsica-korsika-saison-wien-muenchen-2027-mai/92075"
+    },
+    {
+      "client": "Air Corsica",
+      "media": "aeroTELEGRAPH",
+      "kind": "news",
+      "date": "2026-12-11",
+      "title": "Air Corsica baut Angebot ab Wien und München aus",
+      "title_lang": "de",
+      "url": "https://www.aerotelegraph.com/ticker/air-corsica-baut-angebot-ab-wien-und-muenchen-aus/jc1fqq4"
+    },
+    {
+      "client": "Air Corsica",
+      "media": "aviation.direct",
+      "kind": "news",
+      "date": "2026-12-11",
+      "title": "Air Corsica startet im Sommer 2027 ab Wien und München früher nach Korsika und baut Ajaccio aus",
+      "title_lang": "de",
+      "url": "https://aviation.direct/air-corsica-startet-im-sommer-2027-ab-wien-und-muenchen-frueher-nach-korsika-und-baut-ajaccio-aus"
     }
   ]
 }

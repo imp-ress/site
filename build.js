@@ -494,10 +494,10 @@ function pressCard(a, lang, c, isClient) {
   const tLang = filled(summary) ? c.html_lang : en ? "en" : a.title_lang || "de";
   const kind = (c.press.kinds && c.press.kinds[a.kind]) || "";
   const meta = [kind, fmtDate(a.date, lang) || a[`date_label_${lang}`] || ""].filter(filled).join(" · ");
-  return `      <a class="press-card${a.featured ? " featured" : isClient ? " wide" : ""}" href="${esc(url)}" target="_blank" rel="noopener">
+  return `      <a class="press-card${a.featured ? " featured" : ""}" href="${esc(url)}" target="_blank" rel="noopener">
         ${meta ? `<span class="press-meta">${esc(meta)}</span>` : ""}
         <span class="press-media">${esc(a.media)}</span>
-        ${isClient && filled(a.client) ? `<span class="press-client">${esc(a.client)}</span>` : ""}
+        ${isClient === "card" && filled(a.client) ? `<span class="press-client">${esc(a.client)}</span>` : ""}
         <span class="press-title"${tLang !== c.html_lang ? ` lang="${esc(tLang)}"` : ""}>${esc(title).replace(/(imp)-(ress)/gi, "$1&#8209;$2")}</span>
         ${filled(a[`note_${lang}`]) ? `<span class="press-note-line">${esc(a[`note_${lang}`]).replace(/(imp)-(ress)/gi, "$1&#8209;$2")}</span>` : ""}
         <span class="press-arrow" aria-hidden="true">&#8599;</span><span class="sr-only"> (${esc(c.press.new_tab)})</span>
@@ -524,11 +524,28 @@ function buildPress(lang, c, s) {
       <a href="#about">${esc(c.press.tab_about)}</a>
     </nav>\n`
     : "";
+  const grid = (items, isClient) => `      <div class="press-grid">
+${items.map((a) => pressCard(a, lang, c, isClient)).join("\n")}
+      </div>`;
+  // Retombées clients : regroupées par client (le client le plus récemment cité en premier),
+  // avec le nom du client en intertitre plutôt que sur chaque vignette.
+  const byClient = (items) => {
+    const order = [], map = {};
+    for (const a of items) {
+      const k = filled(a.client) ? a.client : "";
+      if (!map[k]) { map[k] = []; order.push(k); }
+      map[k].push(a);
+    }
+    const newest = (k) => map[k].map((a) => String(a.date || "")).sort().pop() || "";
+    return order.sort((x, y) => newest(y).localeCompare(newest(x))).map((k) => ({ client: k, items: map[k] }));
+  };
   const group = (id, heading, items, isClient) => `    <div class="press-group" id="${id}">
       <h2>${esc(heading)}</h2>
-      <div class="press-grid">
-${items.map((a) => pressCard(a, lang, c, isClient)).join("\n")}
-      </div>
+${isClient
+    ? byClient(items).map((g) => `      <div class="press-client-group">
+${g.client ? `      <h3 class="press-client-heading">${esc(g.client)}</h3>\n` : ""}${grid(g.items, isClient)}
+      </div>`).join("\n")
+    : grid(items, isClient)}
     </div>`;
   return `<!DOCTYPE html>
 <html lang="${esc(c.html_lang)}">

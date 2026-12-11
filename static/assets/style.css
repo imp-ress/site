@@ -188,3 +188,5 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 @media (max-width:600px){.press-card.wide{padding:24px}}
 .press-note-line{font-size:.82rem;line-height:1.5;color:var(--muted);margin-top:2px}
 .press-card.featured .press-note-line{color:var(--gold-soft)}
+.press-client-group{margin-bottom:34px}
+.press-client-heading{font-family:Jost,sans-serif;font-weight:500;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text);margin:0 0 14px}
