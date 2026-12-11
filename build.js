@@ -175,7 +175,7 @@ ${quotes
   )
   .join("\n\n")}
   </div>
-  ${filled(c.press && c.press.home_link) ? `<p class="press-teaser reveal"><a href="${c.press.slug}/">${esc(c.press.home_link)} <span aria-hidden="true">&rarr;</span></a></p>` : ""}
+  ${filled(c.press && c.press.home_link) ? `<p class="press-teaser reveal"><a class="btn btn-press" href="${c.press.slug}/">${esc(c.press.home_link)} <span aria-hidden="true">&rarr;</span></a></p>` : ""}
 </section>
 `
     : "";

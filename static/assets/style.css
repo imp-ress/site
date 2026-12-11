@@ -196,3 +196,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 @media (max-width:600px){.press-card.release{padding:20px 24px}}
 .phone-btn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
 .phone-btn:hover{color:var(--gold)}
+.press-teaser{margin-top:56px}
+.press-teaser a.btn-press{font-size:.82rem;padding:16px 36px;color:var(--gold-soft);border:1px solid var(--gold-soft);background:transparent}
+.press-teaser a.btn-press:hover{background:var(--gold-soft);color:var(--navy-deep);border-color:var(--gold-soft)}
