@@ -473,7 +473,7 @@ const readPress = () => {
   const p = readJSON("press");
   const ok = (a) => filled(a.media) && filled(a.title) && /^https:\/\//.test(a.url || "");
   const sort = (arr) =>
-    list(arr).filter(ok).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    list(arr).filter(ok).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(b.date || "").localeCompare(String(a.date || "")));
   return { about: sort(p.about), clients: sort(p.clients) };
 };
 
@@ -485,7 +485,7 @@ const fmtDate = (d, lang) => {
   return new Intl.DateTimeFormat(loc, day ? { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" } : { month: "long", year: "numeric", timeZone: "UTC" }).format(dt);
 };
 
-function pressCard(a, lang, c, isClient, isFirst) {
+function pressCard(a, lang, c, isClient) {
   const en = lang !== "de" && filled(a.url_en); // FR et EN : version anglaise si elle existe
   const url = en ? a.url_en : a.url;
   // summary_<lang> (optionnel) remplace le titre affiché, ex. « Article paru après la conférence de presse… »
@@ -494,7 +494,7 @@ function pressCard(a, lang, c, isClient, isFirst) {
   const tLang = filled(summary) ? c.html_lang : en ? "en" : a.title_lang || "de";
   const kind = (c.press.kinds && c.press.kinds[a.kind]) || "";
   const meta = [kind, fmtDate(a.date, lang) || a[`date_label_${lang}`] || ""].filter(filled).join(" · ");
-  return `      <a class="press-card${isFirst ? " featured" : isClient ? " wide" : ""}" href="${esc(url)}" target="_blank" rel="noopener">
+  return `      <a class="press-card${a.featured ? " featured" : isClient ? " wide" : ""}" href="${esc(url)}" target="_blank" rel="noopener">
         ${meta ? `<span class="press-meta">${esc(meta)}</span>` : ""}
         <span class="press-media">${esc(a.media)}</span>
         ${isClient && filled(a.client) ? `<span class="press-client">${esc(a.client)}</span>` : ""}
@@ -527,7 +527,7 @@ function buildPress(lang, c, s) {
   const group = (id, heading, items, isClient) => `    <div class="press-group" id="${id}">
       <h2>${esc(heading)}</h2>
       <div class="press-grid">
-${items.map((a, i) => pressCard(a, lang, c, isClient, i === 0)).join("\n")}
+${items.map((a) => pressCard(a, lang, c, isClient)).join("\n")}
       </div>
     </div>`;
   return `<!DOCTYPE html>

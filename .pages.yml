@@ -136,6 +136,9 @@ content:
     - name: url_en
       label: Lien version anglaise (optionnel)
       type: string
+    - name: featured
+      label: Mettre en avant (grande vignette)
+      type: boolean
   - name: clients
     label: Medienecho pour nos clients
     type: object
@@ -219,6 +222,9 @@ content:
     - name: url_en
       label: Lien version anglaise (optionnel)
       type: string
+    - name: featured
+      label: Mettre en avant (grande vignette)
+      type: boolean
 - name: fr
   label: Textes — Français
   type: file
