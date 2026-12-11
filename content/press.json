@@ -1,7 +1,7 @@
 {
   "client_order": [
     "Air Corsica",
-    "Expo 2027 Belgrad"
+    "Expo 2027 Belgrade"
   ],
   "about": [
     {
@@ -114,7 +114,7 @@
   ],
   "clients": [
     {
-      "client": "Expo 2027 Belgrad",
+      "client": "Expo 2027 Belgrade",
       "media": "Kurier",
       "kind": "article",
       "date": "2026-10-23",
@@ -126,7 +126,7 @@
       "note_en": "Published after the press conference in Vienna on 22 October 2026, held with the support of imp-ress."
     },
     {
-      "client": "Expo 2027 Belgrad",
+      "client": "Expo 2027 Belgrade",
       "media": "Diplomatic Society",
       "kind": "article",
       "date": "",
@@ -186,7 +186,7 @@
       "url": "https://aviation.direct/air-corsica-startet-im-sommer-2027-ab-wien-und-muenchen-frueher-nach-korsika-und-baut-ajaccio-aus"
     },
     {
-      "client": "Expo 2027 Belgrad",
+      "client": "Expo 2027 Belgrade",
       "media": "Tourist Austria International",
       "kind": "article",
       "date": "2026-12-11",
