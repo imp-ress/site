@@ -59,9 +59,25 @@ jobs:
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           args: >-
-            --no-progress --max-retries 2 --timeout 20 --accept '200..=299,403,429'
+            --no-progress --max-retries 3 --retry-wait-time 10 --timeout 30 --accept '200..=299,403,429'
             --exclude 'linkedin\.com'
+            --format json --output lychee.json
             https://www.imp-ress.com/fr/ https://www.imp-ress.com/de/ https://www.imp-ress.com/en/
             https://www.imp-ress.com/fr/faq/ https://www.imp-ress.com/de/faq/ https://www.imp-ress.com/en/faq/
             https://www.imp-ress.com/fr/presse/ https://www.imp-ress.com/de/presse/ https://www.imp-ress.com/en/press/
-          fail: true
+          fail: false
+      # Alerte (e-mail) seulement pour un vrai lien cassé (404, erreur…).
+      # Un site externe trop lent (délai dépassé) donne un simple avertissement, sans e-mail.
+      - name: Résultat des liens
+        run: |
+          f=lychee.json
+          [ -s "$f" ] || { echo "::error::Rapport de liens absent"; exit 1; }
+          jq -r '.timeout_map // {} | to_entries[] | .value[] | .url' "$f" | sort -u | while read -r u; do
+            echo "::warning::Site externe trop lent (pas forcément cassé) : $u"
+          done
+          jq -r '.error_map // {} | to_entries[] | .key as $p | .value[] | "\(.url) — \(.status.text) (page \($p))"' "$f" | sort -u | while read -r l; do
+            echo "::error::Lien cassé : $l"
+          done
+          n=$(jq '.errors // 0' "$f")
+          echo "Erreurs : $n — délais dépassés : $(jq '.timeouts // 0' "$f")"
+          [ "$n" = "0" ]
