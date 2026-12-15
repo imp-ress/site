@@ -61,10 +61,12 @@ jobs:
           args: >-
             --no-progress --max-retries 3 --retry-wait-time 10 --timeout 30 --accept '200..=299,403,429'
             --exclude 'linkedin\.com'
-            --format json --output lychee.json
             https://www.imp-ress.com/fr/ https://www.imp-ress.com/de/ https://www.imp-ress.com/en/
             https://www.imp-ress.com/fr/faq/ https://www.imp-ress.com/de/faq/ https://www.imp-ress.com/en/faq/
             https://www.imp-ress.com/fr/presse/ https://www.imp-ress.com/de/presse/ https://www.imp-ress.com/en/press/
+          format: json
+          output: lychee.json
+          jobSummary: false
           fail: false
       # Alerte (e-mail) seulement pour un vrai lien cassé (404, erreur…).
       # Un site externe trop lent (délai dépassé) donne un simple avertissement, sans e-mail.
