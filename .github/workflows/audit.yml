@@ -55,12 +55,14 @@ jobs:
             [ "$code" = "200" ] || fail=1
           done
           exit $fail
-      - name: "Liens cassés (LinkedIn exclu, il bloque les robots)"
+      # Exclus : LinkedIn, ainsi que journalistin.at et prreport.de (même éditeur),
+      # qui refusent les connexions venant des serveurs de GitHub alors que les pages sont en ligne.
+      - name: "Liens cassés (LinkedIn, journalistin.at et prreport.de exclus : ils bloquent les robots)"
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           args: >-
             --no-progress --max-retries 3 --retry-wait-time 10 --timeout 30 --accept '200..=299,403,429'
-            --exclude 'linkedin\.com'
+            --exclude 'linkedin\.com' --exclude 'journalistin\.at' --exclude 'prreport\.de'
             https://www.imp-ress.com/fr/ https://www.imp-ress.com/de/ https://www.imp-ress.com/en/
             https://www.imp-ress.com/fr/faq/ https://www.imp-ress.com/de/faq/ https://www.imp-ress.com/en/faq/
             https://www.imp-ress.com/fr/presse/ https://www.imp-ress.com/de/presse/ https://www.imp-ress.com/en/press/
